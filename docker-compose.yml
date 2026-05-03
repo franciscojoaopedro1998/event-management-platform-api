@@ -1,0 +1,56 @@
+# --- DEFINIÇÃO DE VARIÁVEIS COMUNS ---
+x-common-env: &common_env
+  NODE_ENV: "production"
+  NEXT_PUBLIC_API_URL: "http://localhost:3000"
+  BETTER_AUTH_SECRET: "0a2rd68JRmXRd5ysXD6inQXuyEYRuIql"
+  DATABASE_URL: "postgresql://event_user:event_password@db:5432/sistema_evento"
+
+services:
+  # --- APLICAÇÃO NEXT.JS ---
+  # app:
+  #   image: event-management-platform:latest
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #     args:
+  #       BETTER_AUTH_SECRET: "0a2rd68JRmXRd5ysXD6inQXuyEYRuIql"
+  #       DATABASE_URL: "postgresql://event_user:event_password@db:5432/sistema_evento"
+  #   ports:
+  #     - "3003:3000"
+  #   environment: 
+  #     <<: *common_env
+  #   networks:
+  #     - public_net
+  #     - internal_net 
+   
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   command: >
+  #     sh -c "
+  #     echo 'Waiting DB...' &&
+  #     sleep 5 &&
+  #     bunx drizzle-kit migrate --config=drizzle.config.ts &&
+  #     bun run start
+  #     "
+  #   restart: always
+
+  # --- BASE DE DADOS POSTGRESQL ---
+  db_event_management:
+    image: postgres:16.5
+    container_name: event_db
+    restart: always
+    environment:
+      POSTGRES_USER: "event_user"
+      POSTGRES_PASSWORD: "event_password"
+      POSTGRES_DB: "sistema_evento"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+    ports:
+      - "5432:5432"
+
+
+
+volumes:
+  db_data:

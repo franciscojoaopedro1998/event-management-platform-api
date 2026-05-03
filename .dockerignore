@@ -1,0 +1,37 @@
+# .dockerignore
+
+# Ignorar a pasta node_modules local (nós instalamos dentro do Docker)
+node_modules
+**/node_modules
+
+# Ignorar Git (não precisamos do histórico no servidor)
+.git
+.gitignore
+
+# Ignorar ficheiros de ambiente locais (Segurança!)
+.env
+.env.local
+.env.development
+
+# Ignorar vídeos e uploads de teste locais
+*.mp4
+*.mov
+*.avi
+uploads/
+temp_videos/
+ramdisk/
+cache/
+
+# Ignorar logs e caches
+npm-debug.log
+yarn-error.log
+bun.lockb
+.bun-cache
+dist/
+build/
+.vscode/
+.idea/
+Dockerfile
+docker-compose.yml
+docker-compose.prod.yml
+README.md
